@@ -1,0 +1,55 @@
+{
+  "name": "json-editor-lite",
+  "version": "1.0.0",
+  "description": "シンプルなJSONファイル編集ツール - MovieFrameSnap用",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "clean": "rm -rf dist",
+    "build": "npm run clean && electron-builder",
+    "build:mac": "npm run clean && electron-builder --mac",
+    "build:win": "npm run clean && electron-builder --win",
+    "build:all": "npm run clean && electron-builder --mac --win"
+  },
+  "keywords": ["json", "editor", "electron"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.jsoneditor.lite",
+    "productName": "JSON Editor Lite",
+    "electronVersion": "28.3.3",
+    "files": [
+      "main.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": ["dmg", "zip"],
+      "icon": "icon.png"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
